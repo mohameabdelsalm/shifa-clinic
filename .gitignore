@@ -487,3 +487,6 @@ $RECYCLE.BIN/
 
 # Local file storage (attachments) in development
 App_Data/
+
+# Local assistant notes (kept on the developer machine only)
+CLAUDE.md

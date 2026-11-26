@@ -22,7 +22,7 @@ Phases 0–5 used a modular-monolith project split: `src/Shifa.Core`, `src/Shifa
 
 ## Consequences
 
-- The compiler no longer stops one module from using another module's DbContext or repositories. This is now a review rule (CLAUDE.md "Data and module rules"). Extracting a module into a service later needs more work than before.
+- The compiler no longer stops one module from using another module's DbContext or repositories. This is now a review rule: a repository uses only its own module's DbContext and reads another module's data through its `I<Module>Api`. Extracting a module into a service later needs more work than before.
 - Because all DbContexts live in one assembly, each context applies only the configurations in `Infrastructure.Configurations.<M>` (`ModuleDbContext.Module`). Without that, every context would pick up every module's entities.
 - Moving the classes changed only CLR names; `has-pending-model-changes` reports no changes for all five contexts, so the database is untouched and the migration history is unchanged.
 - The `Contracts` events (Scheduling) were removed as unused; they come back with the outbox (ADR-005).

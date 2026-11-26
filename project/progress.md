@@ -8,13 +8,13 @@ _Last updated: 2026-11-19_
 |---|---|
 | 0 — Architecture finalization | ✅ Done |
 | 1 — Solution foundation | ✅ Done |
-| 2 — Identity, Tenancy, Platform Admin | ✅ Done, security-reviewed (opus / high) and fixed |
+| 2 — Identity, Tenancy, Platform Admin | ✅ Done, security-reviewed and fixed |
 | 3 — Clinic setup | ✅ Done |
 | 4 — Patients | ✅ Done |
-| 5 — Scheduling | ✅ Done, reviewed (opus / high) and fixed |
+| 5 — Scheduling | ✅ Done, reviewed and fixed |
 | HRM layout | ✅ Restructured like Trio HRM (ADR-009) |
-| 6 — Clinical / EMR | ✅ Done, reviewed (opus / high) and fixed |
-| 7 — Billing | ✅ Implemented (ADR-011) + dynamic features (ADR-012) + Paymob (ADR-013); independent review (opus) done and fixed in Phase 10 (ADR-017) |
+| 6 — Clinical / EMR | ✅ Done, reviewed and fixed |
+| 7 — Billing | ✅ Implemented (ADR-011) + dynamic features (ADR-012) + Paymob (ADR-013); independent review done and fixed in Phase 10 (ADR-017) |
 | 8 — Outbox, jobs, notifications | ✅ Done (ADR-015) |
 | 9 — Reporting | ✅ Done (ADR-016): JSON + Excel + PDF |
 | 10 — Production readiness | ✅ Done (ADR-017): hardening, Docker/deploy runbook, indexes, Billing review fixes, tests restored (167 green) |
@@ -39,7 +39,7 @@ _Last updated: 2026-11-19_
   - `Dockerfile` (non-root, Arabic font, tzdata) and `deploy/` (compose + Caddy HTTPS, `.env.example`, runbook with backups/restore drill and the go-live checklist).
   - `dotnet Shifa.dll --migrate` applies every module and installs the Hangfire schema, so the API login needs no DDL. The image build was not run here (Docker isn't running on this machine).
 - **Indexes** for statistics, reports and the cross-clinic jobs. Migrations `Scheduling/AddReportingIndexes` and `Billing/AddReportingIndexes`.
-- **Independent Billing review (opus) and fixes.**
+- **Independent Billing review and fixes.**
   - Online refunds go reserve → gateway → settle, so a refund can never be paid twice; an unclear gateway answer stays Pending.
   - The webhook requires the intention's signed order id.
   - NotApplied returns reserve (`Refunding`) and refund the captured amount.
@@ -185,7 +185,7 @@ _Last updated: 2026-11-19_
 - AutoMapper: two new advisories of the same class (GHSA-6vhm-j9h7-f9gh, GHSA-gpwp-5797-mjff, published 2026-11-13) suppressed by name with the reason; the product owner chose this over Mapster or a commercial license.
 - Verification: build clean; smoke run on `Shifa_Smoke` with 21 new checks: sorting both directions, the default direction, the free-text filter, paging, an unknown sort name, every search, dashboard numbers, the timeline, the breakdowns with names, an invalid range (400) and the permission (403). **0 failed.**
 
-## Phase 6 review (2026-11-07, opus / high)
+## Phase 6 review (2026-11-07)
 
 My own read plus an independent reviewer that didn't see my conclusions. **No High findings**: visit authorization (only the appointment's linked doctor), branch scope, tenant isolation, completed-visit immutability (rowversion on every content write), portal isolation and upload path safety were confirmed.
 
@@ -238,7 +238,7 @@ Left open:
 - No size quota per tenant for attachments.
 - The `Shifa_Smoke` database can be dropped any time; ask before doing it.
 
-## Phase 5 review (2026-11-07, opus / high)
+## Phase 5 review (2026-11-07)
 
 Scope: booking transaction, availability calculator, lifecycle, idempotency, branch scope, portal rules. My own read plus an independent reviewer that didn't see my conclusions. Both found **no way to double-book a doctor**: every appointment claims 5-minute UTC ticks, and the unique index `(TenantId, DoctorId, SlotStart) WHERE IsDeleted = 0` covers every branch.
 
@@ -272,7 +272,7 @@ Left open:
 - Tests removed at the developer's request (to be added back after the project is finished). The full suite is in git at commit `db02aa4` (`tests/`).
 - `AvailableSlot` moved to `Core/DTO/Scheduling` (needed by the AutoMapper profile). Scheduling `Events` records removed (unused until the outbox).
 
-## Phase 2 security review (2026-11-07, opus / high)
+## Phase 2 security review (2026-11-07)
 
 Scope: every anonymous endpoint, every read/write by id, token issue/refresh/revoke, tenant resolution, role/staff management, onboarding. No raw SQL or `IgnoreQueryFilters` exists in `src`.
 
@@ -377,7 +377,7 @@ Earlier: Phase 4 mutation checks: with portal tokens allowed on staff endpoints,
 
 ## Next tasks
 
-1. Phase 5 step 8: review on **opus / high** (concurrency, idempotency, branch scope, portal rules, DST).
+1. Phase 5 step 8: review (concurrency, idempotency, branch scope, portal rules, DST).
 2. Phase 6 per `project/implementation-roadmap.md`.
 
 Decided in Phase 5: appointments follow branch scope (a branch-limited member only books and sees appointments of their branches). Still open: the staff listing (`api/staff`) is tenant-wide (see accepted risks).
