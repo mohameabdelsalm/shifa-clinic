@@ -9,7 +9,7 @@
 
 ## Context
 
-Phase 10 closes the gaps left for production: configuration that refuses to start unsafe, the HTTP edge (reverse proxy, CORS, headers), deployment, backups, indexes, and an independent review of Billing (opus/high). That review found an online refund that could be paid twice, plus related issues.
+Phase 10 closes the gaps left for production: configuration that refuses to start unsafe, the HTTP edge (reverse proxy, CORS, headers), deployment, backups, indexes, and an independent review of Billing. That review found an online refund that could be paid twice, plus related issues.
 
 ## Decision
 

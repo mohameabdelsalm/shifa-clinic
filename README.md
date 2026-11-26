@@ -1,6 +1,6 @@
 # Shifa — Multi-tenant Clinic Management SaaS
 
-**Shifa** (شفاء) is a cloud platform that lets many clinics and medical centers run on one system. Each clinic gets its own isolated space for:
+**Shifa** (شفاء) is a multi-tenant system that lets many clinics and medical centers run on one shared installation. Each clinic gets its own isolated space for:
 
 - branches, doctors, services and prices;
 - staff and permissions;
@@ -139,13 +139,12 @@ Production deployment (Docker + HTTPS, backups, go-live checklist): **[deploy/RE
 | [docs/decisions/](docs/decisions/) | ADR-001..017: every architectural decision and why |
 | [project/progress.md](project/progress.md) | What was built in each phase and how it was verified |
 | [deploy/README.md](deploy/README.md) | Operations runbook |
-| [CLAUDE.md](CLAUDE.md) | Rules and conventions for contributors |
 
 ---
 
 ## بالعربي
 
-**شفاء** منصة سحابية لإدارة العيادات والمراكز الطبية، تخدم عيادات كثيرة على نظام واحد مع عزل كامل لبيانات كل عيادة. تشمل:
+**شفاء** نظام لإدارة العيادات والمراكز الطبية، تخدم عيادات كثيرة على نظام واحد مع عزل كامل لبيانات كل عيادة. تشمل:
 
 - **الإعداد والصلاحيات:** إعداد الفروع والأطباء والخدمات والأسعار، والموظفين والصلاحيات حسب الفرع.
 - **المرضى والحجوزات:** ملفات المرضى، والحجز مع منع الحجز المزدوج، وتسجيل الحضور والطابور.
